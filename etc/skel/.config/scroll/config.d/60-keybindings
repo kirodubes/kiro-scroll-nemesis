@@ -216,3 +216,17 @@ bindsym $mod+Shift+r reload
 bindsym Ctrl+Mod1+k exec $logout
 bindsym Ctrl+Mod1+l exec archlinux-logout --settings
 bindsym Ctrl+Mod1+r exec archlinux-betterlockscreen
+
+# ── Keys from ohmychadwm (2026-12-03, twin first) ────────────────────────────
+# Added only where free. Lock goes through hypridle (40-autostart), so its lock_cmd (hyprlock) runs.
+bindsym $mod+k exec $keybindings
+bindsym $mod+Ctrl+l exec loginctl lock-session
+bindsym $mod+Ctrl+a exec pavucontrol
+bindsym $mod+Ctrl+Shift+a exec $term -e claude
+bindsym $mod+Shift+f exec $files
+bindsym $mod+Shift+b exec firefox
+bindsym $mod+Shift+n exec $editor
+bindsym $mod+Shift+m exec spotify
+bindsym --locked Mod1+XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+
+bindsym --locked Mod1+XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
