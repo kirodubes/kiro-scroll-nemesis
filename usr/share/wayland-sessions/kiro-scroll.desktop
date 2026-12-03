@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Kiro Scroll
+Comment=Kiro Scroll edition (scroll with Kiro's config, created at login when missing)
+Exec=kiro-scroll-session
+Type=Application
+DesktopNames=scroll

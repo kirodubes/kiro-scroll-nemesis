@@ -1,0 +1,12 @@
+# Re-hide the upstream scroll session after an install/upgrade restores /usr/share/wayland-sessions/scroll.desktop.
+# Keeps "Kiro Scroll" the only selectable scroll entry. See /usr/bin/kiro-scroll-hide-upstream-session.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/share/wayland-sessions/scroll.desktop
+
+[Action]
+Description = Hiding upstream scroll session (Kiro Scroll is the supported entry)...
+When = PostTransaction
+Exec = /usr/bin/kiro-scroll-hide-upstream-session
