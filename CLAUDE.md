@@ -1,5 +1,18 @@
 # kiro-scroll — Claude project instructions
 
+**This is kiro-scroll-nemesis, the testing twin of `~/KIRO/kiro-scroll`** (cloned with full history from production `0d907f9`,
+2026-12-03). Package `kiro-scroll-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/kiro-scroll-nemesis`, flow `flow-kiro-scroll-nemesis`,
+nemesis_repo) provides/conflicts `kiro-scroll`: an opt-in swap, never on an ISO list. Every change to this edition is
+tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **Hold:** nothing goes to production
+until Erik promotes all KiroTux ISOs at once, after considerable testing.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/kiro-scroll`). **Differs from production:** its own session entry "Kiro Scroll" (`usr/share/wayland-sessions/kiro-scroll.desktop` → `usr/bin/kiro-scroll-session`)
+  seeds `.config/scroll .config/waybar/config-scroll.jsonc` with `kiro-seed-config`, exports `DESKTOP_SESSION=scroll` and execs scroll; the upstream entry
+  is hidden (`kiro-scroll-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides on removal). Study: Kiro-HQ
+`STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
+`~/.bin/kirotux-break-test.sh --host <box-ip> kiro-scroll-nemesis`.
+
 ## Overview
 Config package for the **Kiro scroll edition** — the scrollable-tiling Wayland edition of the
 KIROTUX line (sibling to [kiro-sway](../kiro-sway/CLAUDE.md) and the niri editions). Public,

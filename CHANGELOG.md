@@ -3,6 +3,25 @@
 All notable changes to **kiro-scroll** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.03
+
+### What Changed
+- New testing twin `kiro-scroll-nemesis` (opt-in, not on any ISO), cloned with full history from
+  production `0d907f9`. First change: a user without the edition's config (made before it was installed, or a
+  deleted folder) gets it at login; before, scroll then runs on /etc/scroll/config, without Kiro's config.
+
+### Technical Details
+- its own session entry "Kiro Scroll" (`usr/share/wayland-sessions/kiro-scroll.desktop` → `usr/bin/kiro-scroll-session`)
+  seeds `.config/scroll .config/waybar/config-scroll.jsonc` with `kiro-seed-config`, exports `DESKTOP_SESSION=scroll` and execs scroll; the upstream entry
+  is hidden (`kiro-scroll-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides on removal).
+
+### Files Modified
+- `usr/bin/kiro-scroll-session`
+- `usr/bin/kiro-scroll-hide-upstream-session`
+- `usr/share/wayland-sessions/kiro-scroll.desktop`
+- `usr/share/libalpm/hooks/kiro-scroll-hide-upstream-session.hook`
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md`
+
 ## 2026.11.17
 
 ### sway-scroll now comes from chaotic-aur

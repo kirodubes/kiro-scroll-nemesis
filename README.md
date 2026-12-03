@@ -1,5 +1,7 @@
 # kiro-scroll
 
+> **Testing twin** of [kiro-scroll](https://github.com/kirodubes/kiro-scroll): installs instead of it (`provides`/`conflicts`) to test changes before they reach the released edition. Not for daily use.
+
 The **scroll desktop edition** of Kiro — the scrollable-tiling Wayland edition (sibling to
 [kiro-sway](https://github.com/kirodubes/kiro-sway) and [kiro-niri](https://github.com/kirodubes/kiro-niri)).
 
