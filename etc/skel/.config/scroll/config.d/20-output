@@ -5,3 +5,6 @@ output * scale 1
 
 # HiDPI example (uncomment + adjust):
 # output eDP-1 scale 1.6
+
+# No wallpaper program from the compositor itself: on reload it started a bare second swaybg next to ours
+swaybg_command -
