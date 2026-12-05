@@ -3,6 +3,18 @@
 All notable changes to **kiro-scroll** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.05
+
+### What Changed
+- **The keyboard layout picked in the installer is used.** Before, the edition always started on US + Belgian (`us,be`), so a user who picked e.g. Belgian or German in Calamares typed US until Alt+Shift. On Belgian AZERTY, Super+1..9 (and with Ctrl/Shift) now switch workspaces (tested on picard: Super+2 did nothing).
+
+### Technical Details
+- `kiro-scroll-session` replaces the untouched shipped `xkb_layout "us,be"` line in `~/.config/scroll/config.d/10-input` with `XKBLAYOUT` (+ `xkb_variant`) from `/etc/vconsole.conf`. A changed line is kept; no stamp; no-op on the live ISO.
+- Every digit binding in `config.d/60-keybindings` uses `bindsym --to-code`: the physical key, on any layout.
+
+### Files Modified
+- `usr/bin/kiro-scroll-session`, `etc/skel/.config/scroll/config.d/60-keybindings`
+
 ## 2026.12.03
 
 ### What Changed

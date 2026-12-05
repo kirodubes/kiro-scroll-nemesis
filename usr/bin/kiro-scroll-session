@@ -18,6 +18,25 @@
 
 [ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/scroll .config/waybar/config-scroll.jsonc || true
 
+# Keyboard layout picked in the installer: Calamares writes XKBLAYOUT/XKBVARIANT to /etc/vconsole.conf, and that
+# replaces the shipped us,be line in the user's config (a Belgian user typed US before, and the AZERTY digit keys
+# never reached their workspace binds). Only the untouched shipped line changes, so a layout the user set is kept.
+# No stamp: after `skell` restores the shipped line, the next login applies it again. No-op on the live ISO.
+# Written back with cat, not mv, so the file keeps its mode (river's init must stay executable).
+kb_conf="$HOME/.config/scroll/config.d/10-input"
+kb_default='    xkb_layout "us,be"'
+kb_layout=$(sed -n 's/^XKBLAYOUT="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' /etc/vconsole.conf 2>/dev/null | head -n1)
+kb_variant=$(sed -n 's/^XKBVARIANT="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' /etc/vconsole.conf 2>/dev/null | head -n1)
+if [ -n "$kb_layout" ] && { [ "$kb_layout" != "us,be" ] || [ -n "$kb_variant" ]; } \
+    && [ -f "$kb_conf" ] && grep -qxF "$kb_default" "$kb_conf"; then
+    kb_new="    xkb_layout \"$kb_layout\""
+    [ -n "$kb_variant" ] && kb_new="$kb_new
+    xkb_variant \"$kb_variant\""
+    awk -v def="$kb_default" -v new="$kb_new" '$0 == def { print new; next } { print }' "$kb_conf" > "$kb_conf.tmp.$$" \
+        && cat "$kb_conf.tmp.$$" > "$kb_conf"
+    rm -f "$kb_conf.tmp.$$"
+fi
+
 # SDDM sets DESKTOP_SESSION to this entry's file name (kiro-scroll); Kiro's scripts key on the plain name.
 export DESKTOP_SESSION=scroll
 
