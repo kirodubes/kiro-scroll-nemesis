@@ -51,8 +51,8 @@ bindsym $mod+F7 exec virtualbox
 bindsym $mod+F8 exec thunar
 bindsym $mod+F9 exec virt-manager
 bindsym $mod+F10 exec spotify
-bindsym $mod+F11 exec rofi -show drun
-bindsym $mod+F12 exec rofi -show drun
+bindsym $mod+F11 exec rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/scroll/rofi/launcher2.rasi
+bindsym $mod+F12 exec rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/scroll/rofi/launcher2.rasi
 
 # ── Window management ────────────────────────────────────────────────────────
 bindsym $mod+q kill

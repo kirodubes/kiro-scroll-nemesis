@@ -7,6 +7,8 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
 ### What Changed
 - **The keyboard layout picked in the installer is used.** Before, the edition always started on US + Belgian (`us,be`), so a user who picked e.g. Belgian or German in Calamares typed US until Alt+Shift. On Belgian AZERTY, Super+1..9 (and with Ctrl/Shift) now switch workspaces (tested on picard: Super+2 did nothing).
+- **App menu: leftwm's** (Erik, same as labwc/mango/river): Super+D, Super+Space and Super+F11/F12 open rofi with leftwm's `launcher2.rasi` look, and the bar gets an app-menu icon at top left that opens the same menu.
+- **pavucontrol tiles** (Erik): its floating rule is gone.
 
 ### Technical Details
 - `kiro-scroll-session` replaces the untouched shipped `xkb_layout "us,be"` line in `~/.config/scroll/config.d/10-input` with `XKBLAYOUT` (+ `xkb_variant`) from `/etc/vconsole.conf`. A changed line is kept; no stamp; no-op on the live ISO.
@@ -14,7 +16,7 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 - A config from before this change gets its digit lines converted to `bindcode` by the session, so an existing user switched to `be` keeps working workspace keys.
 
 ### Files Modified
-- `usr/bin/kiro-scroll-session`, `etc/skel/.config/scroll/config.d/60-keybindings`
+- `usr/bin/kiro-scroll-session`, `etc/skel/.config/scroll/config.d/60-keybindings`, `etc/skel/.config/scroll/config`, `etc/skel/.config/scroll/config.d/50-window-rules`, `etc/skel/.config/scroll/rofi/` (new: `launcher2.rasi`, `colors.rasi` from kiro-leftwm), `etc/skel/.config/waybar/config-scroll.jsonc`
 
 ## 2026.12.03
 

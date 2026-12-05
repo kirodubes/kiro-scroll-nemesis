@@ -6,9 +6,15 @@
   "position": "top",
   "height": 24,
   "spacing": 6,
-  "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
+  "modules-left": ["custom/launcher", "sway/workspaces", "sway/mode", "sway/window"],
   "modules-center": ["clock"],
   "modules-right": ["pulseaudio", "network", "cpu", "memory", "battery", "tray"],
+
+  "custom/launcher": {
+    "format": " 󰮯 ",
+    "tooltip-format": "Applications",
+    "on-click": "rofi -no-config -no-lazy-grab -show drun -modi drun -theme ~/.config/scroll/rofi/launcher2.rasi"
+  },
 
   "sway/workspaces": {
     "disable-scroll": true,
