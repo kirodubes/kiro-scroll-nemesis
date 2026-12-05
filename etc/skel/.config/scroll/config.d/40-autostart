@@ -19,7 +19,8 @@ exec_always ~/.config/scroll/scripts/set-theme.sh
 
 # Bar (GTK_A11Y=none skips the at-spi bus so waybar paints immediately at login
 # instead of stalling ~25s), notifications, idle-lock daemon.
-exec_always env GTK_A11Y=none waybar -c ~/.config/waybar/config-scroll.jsonc
+# pkill first: exec_always re-runs on reload and would otherwise stack a second waybar
+exec_always sh -c 'pkill -x -u "$(id -u)" waybar; exec env GTK_A11Y=none waybar -c ~/.config/waybar/config-scroll.jsonc'
 exec mako
 exec hypridle
 
