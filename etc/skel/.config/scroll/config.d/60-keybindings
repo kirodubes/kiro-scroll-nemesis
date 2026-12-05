@@ -130,42 +130,43 @@ mode "jump" {
 bindsym $mod+slash mode "jump"
 
 # ── Workspaces ───────────────────────────────────────────────────────────────
-# --to-code binds the physical digit key, so these work on QWERTY and on Belgian AZERTY (there the unshifted
-# key gives & é " … and plain $mod+2 never fired; tested on picard 2026-12-05).
-bindsym --to-code $mod+1 workspace number 1
-bindsym --to-code $mod+2 workspace number 2
-bindsym --to-code $mod+3 workspace number 3
-bindsym --to-code $mod+4 workspace number 4
-bindsym --to-code $mod+5 workspace number 5
-bindsym --to-code $mod+6 workspace number 6
-bindsym --to-code $mod+7 workspace number 7
-bindsym --to-code $mod+8 workspace number 8
-bindsym --to-code $mod+9 workspace number 9
-bindsym --to-code $mod+0 workspace number 10
+# bindcode = the physical digit key (keycode 10..18 = 1..9, 19 = 0), so these work on QWERTY and on Belgian AZERTY,
+# where the unshifted key gives & é " …: bindsym $mod+2 never fired there, and --to-code neither (it only looks at
+# the unshifted level of the first layout; tested on picard 2026-12-05).
+bindcode $mod+10 workspace number 1
+bindcode $mod+11 workspace number 2
+bindcode $mod+12 workspace number 3
+bindcode $mod+13 workspace number 4
+bindcode $mod+14 workspace number 5
+bindcode $mod+15 workspace number 6
+bindcode $mod+16 workspace number 7
+bindcode $mod+17 workspace number 8
+bindcode $mod+18 workspace number 9
+bindcode $mod+19 workspace number 10
 
 # Move window to workspace N and follow it (SUPER+Ctrl)
-bindsym --to-code $mod+Ctrl+1 move container to workspace number 1; workspace number 1
-bindsym --to-code $mod+Ctrl+2 move container to workspace number 2; workspace number 2
-bindsym --to-code $mod+Ctrl+3 move container to workspace number 3; workspace number 3
-bindsym --to-code $mod+Ctrl+4 move container to workspace number 4; workspace number 4
-bindsym --to-code $mod+Ctrl+5 move container to workspace number 5; workspace number 5
-bindsym --to-code $mod+Ctrl+6 move container to workspace number 6; workspace number 6
-bindsym --to-code $mod+Ctrl+7 move container to workspace number 7; workspace number 7
-bindsym --to-code $mod+Ctrl+8 move container to workspace number 8; workspace number 8
-bindsym --to-code $mod+Ctrl+9 move container to workspace number 9; workspace number 9
-bindsym --to-code $mod+Ctrl+0 move container to workspace number 10; workspace number 10
+bindcode $mod+Ctrl+10 move container to workspace number 1; workspace number 1
+bindcode $mod+Ctrl+11 move container to workspace number 2; workspace number 2
+bindcode $mod+Ctrl+12 move container to workspace number 3; workspace number 3
+bindcode $mod+Ctrl+13 move container to workspace number 4; workspace number 4
+bindcode $mod+Ctrl+14 move container to workspace number 5; workspace number 5
+bindcode $mod+Ctrl+15 move container to workspace number 6; workspace number 6
+bindcode $mod+Ctrl+16 move container to workspace number 7; workspace number 7
+bindcode $mod+Ctrl+17 move container to workspace number 8; workspace number 8
+bindcode $mod+Ctrl+18 move container to workspace number 9; workspace number 9
+bindcode $mod+Ctrl+19 move container to workspace number 10; workspace number 10
 
 # Send window to workspace N without following (SUPER+Shift)
-bindsym --to-code $mod+Shift+1 move container to workspace number 1
-bindsym --to-code $mod+Shift+2 move container to workspace number 2
-bindsym --to-code $mod+Shift+3 move container to workspace number 3
-bindsym --to-code $mod+Shift+4 move container to workspace number 4
-bindsym --to-code $mod+Shift+5 move container to workspace number 5
-bindsym --to-code $mod+Shift+6 move container to workspace number 6
-bindsym --to-code $mod+Shift+7 move container to workspace number 7
-bindsym --to-code $mod+Shift+8 move container to workspace number 8
-bindsym --to-code $mod+Shift+9 move container to workspace number 9
-bindsym --to-code $mod+Shift+0 move container to workspace number 10
+bindcode $mod+Shift+10 move container to workspace number 1
+bindcode $mod+Shift+11 move container to workspace number 2
+bindcode $mod+Shift+12 move container to workspace number 3
+bindcode $mod+Shift+13 move container to workspace number 4
+bindcode $mod+Shift+14 move container to workspace number 5
+bindcode $mod+Shift+15 move container to workspace number 6
+bindcode $mod+Shift+16 move container to workspace number 7
+bindcode $mod+Shift+17 move container to workspace number 8
+bindcode $mod+Shift+18 move container to workspace number 9
+bindcode $mod+Shift+19 move container to workspace number 10
 
 # Cycle workspaces
 bindsym $mod+period workspace next

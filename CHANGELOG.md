@@ -10,8 +10,8 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
 ### Technical Details
 - `kiro-scroll-session` replaces the untouched shipped `xkb_layout "us,be"` line in `~/.config/scroll/config.d/10-input` with `XKBLAYOUT` (+ `xkb_variant`) from `/etc/vconsole.conf`. A changed line is kept; no stamp; no-op on the live ISO.
-- Every digit binding in `config.d/60-keybindings` uses `bindsym --to-code`: the physical key, on any layout.
-- A config from before this change gets `--to-code` added to its digit lines by the session, so an existing user switched to `be` keeps working workspace keys.
+- Every digit binding in `config.d/60-keybindings` is a `bindcode` (keycode 10..18 = 1..9, 19 = 0): the physical key, on any layout. `bindsym --to-code` was tried first and failed on picard: it only looks at the unshifted level of the first layout, and on `be` that is `é`.
+- A config from before this change gets its digit lines converted to `bindcode` by the session, so an existing user switched to `be` keeps working workspace keys.
 
 ### Files Modified
 - `usr/bin/kiro-scroll-session`, `etc/skel/.config/scroll/config.d/60-keybindings`

@@ -37,13 +37,19 @@ if [ -n "$kb_layout" ] && { [ "$kb_layout" != "us,be" ] || [ -n "$kb_variant" ];
     rm -f "$kb_conf.tmp.$$"
 fi
 
-# The workspace keys bind the physical digit key (bindsym --to-code), so they work on Belgian AZERTY too, where the
-# unshifted digit keys give & é " … (picard 2026-12-05). A config from before that change gets it here, so a user whose
-# layout the block above switched to be keeps working workspace keys. Harmless on QWERTY.
+# The workspace keys bind the physical digit key (bindcode 10..19), so they work on Belgian AZERTY too, where the
+# unshifted digit keys give & é " …: bindsym $mod+2 never fired there, nor --to-code (picard 2026-12-05). A config
+# from before gets its digit lines converted here, so a user whose layout the block above switched to be keeps
+# working workspace keys. Harmless on QWERTY.
 kb_keys="$HOME/.config/scroll/config.d/60-keybindings"
-if [ -f "$kb_keys" ] && grep -qE '^bindsym \$mod\+((Ctrl|Shift)\+)?[0-9] ' "$kb_keys"; then
-    sed -E 's/^bindsym \$mod\+((Ctrl|Shift)\+)?([0-9]) /bindsym --to-code $mod+\1\3 /' "$kb_keys" > "$kb_keys.tmp.$$" \
-        && cat "$kb_keys.tmp.$$" > "$kb_keys"
+if [ -f "$kb_keys" ] && grep -qE '^bindsym (--to-code )?\$mod\+((Ctrl|Shift)\+)?[0-9] ' "$kb_keys"; then
+    awk 'match($0, /^bindsym (--to-code )?\$mod\+((Ctrl|Shift)\+)?[0-9] /) {
+            head = substr($0, 1, RLENGTH); rest = substr($0, RLENGTH + 1)
+            sub(/^bindsym (--to-code )?/, "", head); sub(/ $/, "", head)
+            d = substr(head, length(head)); code = (d == "0") ? 19 : d + 9
+            print "bindcode " substr(head, 1, length(head) - 1) code " " rest; next
+        }
+        { print }' "$kb_keys" > "$kb_keys.tmp.$$" && cat "$kb_keys.tmp.$$" > "$kb_keys"
     rm -f "$kb_keys.tmp.$$"
 fi
 

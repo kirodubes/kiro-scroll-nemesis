@@ -9,7 +9,7 @@ until Erik promotes all KiroTux ISOs at once, after considerable testing.
 **Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
 `production` = `~/KIRO/kiro-scroll`). **Differs from production:** its own session entry "Kiro Scroll" (`usr/share/wayland-sessions/kiro-scroll.desktop` → `usr/bin/kiro-scroll-session`)
   seeds `.config/scroll .config/waybar/config-scroll.jsonc` with `kiro-seed-config`, exports `DESKTOP_SESSION=scroll` and execs scroll; the upstream entry
-  is hidden (`kiro-scroll-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides on removal). Also (2026-12-05): the session writes the installer keyboard layout (`/etc/vconsole.conf`) into `config.d/10-input`; digit binds use `bindsym --to-code`. Study: Kiro-HQ
+  is hidden (`kiro-scroll-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides on removal). Also (2026-12-05): the session writes the installer keyboard layout (`/etc/vconsole.conf`) into `config.d/10-input`; digit binds are `bindcode` (physical key; the session converts older configs). Study: Kiro-HQ
 `STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
 `~/.bin/kirotux-break-test.sh --host <box-ip> kiro-scroll-nemesis`.
 
