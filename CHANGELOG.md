@@ -25,7 +25,7 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
 ### Files Modified
 - `usr/bin/kiro-scroll-session`, `etc/skel/.config/scroll/config.d/60-keybindings`, `etc/skel/.config/scroll/config`, `etc/skel/.config/scroll/config.d/50-window-rules`, `etc/skel/.config/scroll/rofi/` (new: `launcher2.rasi`, `colors.rasi` from kiro-leftwm), `etc/skel/.config/waybar/config-scroll.jsonc`, `etc/skel/.config/scroll/config.d/40-autostart`, `etc/skel/.config/scroll/config.d/20-output`
-- , 
+- `etc/skel/.config/scroll/config.d/60-keybindings`, `etc/skel/.config/scroll/keybindings.txt`
 
 ## 2026.12.03
 
