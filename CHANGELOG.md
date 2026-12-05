@@ -13,6 +13,8 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 - **Super+Ctrl+L opens the lock-screen wallpaper picker (archlinux-betterlockscreen), as on every X11 edition; it
   no longer locks** (Erik: the same key on all systems, never a lock). Locking: archlinux-logout (Lock) or idle
   (hypridle). keybindings.txt says "Lock-screen wallpaper (archlinux-betterlockscreen)".
+- **The app menu highlights the selected entry** (Erik: amber). leftwm's launcher2 theme colours it with `@sa`,
+  which colors.rasi did not define: rofi warned on every start and drew no highlight.
 
 ### Technical Details
 - `kiro-scroll-session` replaces the untouched shipped `xkb_layout "us,be"` line in `~/.config/scroll/config.d/10-input` with `XKBLAYOUT` (+ `xkb_variant`) from `/etc/vconsole.conf`. A changed line is kept; no stamp; no-op on the live ISO.
@@ -22,10 +24,12 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 - `swaybg_command -` in `config.d/20-output`: on reload the compositor also started a bare `swaybg` of its own; the wallpaper stays with the `swaybg` from `40-autostart`. Three reloads on picard: 1 swaybg, 1 waybar, wallpaper intact.
 - The super+ctrl+L line runs archlinux-betterlockscreen instead of loginctl lock-session; the comment about the
   hypridle lock path is replaced. Existing users keep their seeded config until skell.
+- colors.rasi: `sa: #ffb30033` (the existing `bga` amber). Checked on picard (labwc): amber block on the selected entry.
 
 ### Files Modified
 - `usr/bin/kiro-scroll-session`, `etc/skel/.config/scroll/config.d/60-keybindings`, `etc/skel/.config/scroll/config`, `etc/skel/.config/scroll/config.d/50-window-rules`, `etc/skel/.config/scroll/rofi/` (new: `launcher2.rasi`, `colors.rasi` from kiro-leftwm), `etc/skel/.config/waybar/config-scroll.jsonc`, `etc/skel/.config/scroll/config.d/40-autostart`, `etc/skel/.config/scroll/config.d/20-output`
 - `etc/skel/.config/scroll/config.d/60-keybindings`, `etc/skel/.config/scroll/keybindings.txt`
+- `etc/skel/.config/scroll/rofi/colors.rasi`
 
 ## 2026.12.03
 
