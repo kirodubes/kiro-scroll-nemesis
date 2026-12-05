@@ -10,6 +10,9 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 - **App menu: leftwm's** (Erik, same as labwc/mango/river): Super+D, Super+Space and Super+F11/F12 open rofi with leftwm's `launcher2.rasi` look, and the bar gets an app-menu icon at top left that opens the same menu.
 - **pavucontrol tiles** (Erik): its floating rule is gone.
 - **Super+Shift+R (reload) no longer stacks a second bar.** Each reload started one more waybar on top of the old one (seen on picard).
+- **Super+Ctrl+L opens the lock-screen wallpaper picker (archlinux-betterlockscreen), as on every X11 edition; it
+  no longer locks** (Erik: the same key on all systems, never a lock). Locking: archlinux-logout (Lock) or idle
+  (hypridle). keybindings.txt says "Lock-screen wallpaper (archlinux-betterlockscreen)".
 
 ### Technical Details
 - `kiro-scroll-session` replaces the untouched shipped `xkb_layout "us,be"` line in `~/.config/scroll/config.d/10-input` with `XKBLAYOUT` (+ `xkb_variant`) from `/etc/vconsole.conf`. A changed line is kept; no stamp; no-op on the live ISO.
@@ -17,9 +20,12 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 - A config from before this change gets its digit lines converted to `bindcode` by the session, so an existing user switched to `be` keeps working workspace keys.
 - The waybar line in `config.d/40-autostart` is `exec_always sh -c 'pkill -x -u "$(id -u)" waybar; exec … waybar …'`: the old bar closes before the new one starts. Three reloads on picard: 1 waybar. Users with the old file keep it until they restore the defaults.
 - `swaybg_command -` in `config.d/20-output`: on reload the compositor also started a bare `swaybg` of its own; the wallpaper stays with the `swaybg` from `40-autostart`. Three reloads on picard: 1 swaybg, 1 waybar, wallpaper intact.
+- The super+ctrl+L line runs archlinux-betterlockscreen instead of loginctl lock-session; the comment about the
+  hypridle lock path is replaced. Existing users keep their seeded config until skell.
 
 ### Files Modified
 - `usr/bin/kiro-scroll-session`, `etc/skel/.config/scroll/config.d/60-keybindings`, `etc/skel/.config/scroll/config`, `etc/skel/.config/scroll/config.d/50-window-rules`, `etc/skel/.config/scroll/rofi/` (new: `launcher2.rasi`, `colors.rasi` from kiro-leftwm), `etc/skel/.config/waybar/config-scroll.jsonc`, `etc/skel/.config/scroll/config.d/40-autostart`, `etc/skel/.config/scroll/config.d/20-output`
+- , 
 
 ## 2026.12.03
 

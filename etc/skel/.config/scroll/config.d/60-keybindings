@@ -221,9 +221,9 @@ bindsym Ctrl+Mod1+l exec archlinux-logout --settings
 bindsym Ctrl+Mod1+r exec archlinux-betterlockscreen
 
 # ── Keys from ohmychadwm (2026-12-03, twin first) ────────────────────────────
-# Added only where free. Lock goes through hypridle (40-autostart), so its lock_cmd (hyprlock) runs.
+# Added only where free. super+ctrl+L opens the lock-screen wallpaper picker, never locks (Erik, 2026-12-05); lock via archlinux-logout or idle.
 bindsym $mod+k exec $keybindings
-bindsym $mod+Ctrl+l exec loginctl lock-session
+bindsym $mod+Ctrl+l exec archlinux-betterlockscreen
 bindsym $mod+Ctrl+a exec pavucontrol
 bindsym $mod+Ctrl+Shift+a exec $term -e claude
 bindsym $mod+Shift+f exec $files
