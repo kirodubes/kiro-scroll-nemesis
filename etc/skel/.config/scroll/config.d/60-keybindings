@@ -187,8 +187,8 @@ bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 bindsym --locked XF86AudioPlay exec playerctl play-pause
 bindsym --locked XF86AudioNext exec playerctl next
 bindsym --locked XF86AudioPrev exec playerctl previous
-bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
-bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym --locked XF86MonBrightnessUp exec brightnessctl -c backlight set 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl -c backlight set 5%-
 
 # ── Wallpaper (Variety) — ohmychadwm's binding scheme, ported. Shift combos also
 # recolor via pywal (set-theme.sh regenerates waybar/mako/scroll config.d/35-colors).
