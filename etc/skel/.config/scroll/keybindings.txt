@@ -141,6 +141,7 @@
   super + X               Logout menu
   super + shift + X       Power menu
   super + ctrl + S        Show keybindings
+  super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
   super + shift + R       Reload scroll
   ctrl + alt + K          Logout menu
   ctrl + alt + L          Logout settings

@@ -215,6 +215,7 @@ bindsym $mod+Print exec kiro-screenshot screen
 bindsym $mod+x exec $logout
 bindsym $mod+Shift+x exec $powermenu
 bindsym $mod+Ctrl+s exec $keybindings
+bindsym $mod+Ctrl+Shift+g exec gaming-tweak-tool
 bindsym $mod+Shift+r reload
 bindsym Ctrl+Mod1+k exec $logout
 bindsym Ctrl+Mod1+l exec archlinux-logout --settings
