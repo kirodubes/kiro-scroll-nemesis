@@ -63,7 +63,6 @@
   super + F               Fullscreen
   super + alt + F         Fullscreen (global)
   super + shift + Space   Toggle floating
-  super + ctrl + Space    Focus tiling / floating
   super + left            Focus left
   super + right           Focus right
   super + up              Focus up
@@ -126,7 +125,7 @@
   alt + F                 Favorite wallpaper
   alt + Up                Pause wallpaper
   alt + Down              Resume wallpaper
-  alt + W                 Wallpaper selector
+  super + ctrl + Space    Wallpaper selector
   alt + shift + N         Next wallpaper + pywal recolor
   alt + shift + P         Previous wallpaper + pywal recolor
   alt + shift + T         Trash wallpaper + pywal recolor

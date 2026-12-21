@@ -3,6 +3,18 @@
 All notable changes to **kiro-scroll** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.21
+
+### What Changed
+- **Super+Ctrl+Space opens the Variety wallpaper selector**, the same key as on ohmychadwm, every X11 TWM
+  and the full desktops (Erik: "should be on all wayland"). Alt+W no longer opens it: Super+Ctrl+Space is the
+  only selector key now. Ctrl+Alt+W (fastfetch-tweak-tool) is unchanged.
+- Super+Ctrl+Space was `focus mode_toggle`; that key is gone, not moved (Erik).
+
+### Files Modified
+- `etc/skel/.config/scroll/config.d/60-keybindings`
+- `etc/skel/.config/scroll/keybindings.txt`
+
 ## 2026.12.20
 
 ### What Changed
